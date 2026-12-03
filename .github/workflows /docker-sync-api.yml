@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v2
       - name: sync ${{ matrix.images.source }}
         run: |
-          docker pull $source_docker_image
+          docker pull --platform=linux/arm64 $source_docker_image
           docker tag $source_docker_image $target_docker_image
           docker login --username=${{secrets.DOCKER_USERNAME}} --password=${{secrets.DOCKER_PASSWORD}} registry.cn-${{matrix.images.region}}.aliyuncs.com
           docker push $target_docker_image
